@@ -19,6 +19,7 @@ Recipe files go in `data/<namespace>/recipe/`, with `"type": "isekubed:ritual_th
 | `block` | no | Optional block state (`{ "Name": "minecraft:stone" }`, with optional `Properties`). When present the host block must match it. Usually omitted because the circle is the requirement. |
 | `multiplier` | no | Integer, default `1`. A ritual costs its `duration` times the circle's working mana cost; this multiplies that. |
 | `sound` | no | Optional sound event id played at the block when the ritual completes. |
+| `viewer_hidden` | no | Optional boolean, default `false`. `true` keeps the recipe out of JEI and REI - for a recipe that is meant to be discovered. |
 
 ## Example
 
