@@ -1,0 +1,34 @@
+# Sky Block
+
+Isekubed can stand in for Ex Nihilo. There is no new circle: [Crush]($circles/crush) is the hammer, the sieve and the crucible, [Transmute]($circles/transmute) walks blocks along their chains, and [Spawn]($circles/spawn) makes the mobs.
+
+## Always on
+
+These work in every world.
+
+- **Crush:** cobblestone → gravel → sand, four kelp → a slime ball, netherrack → soul sand, and blackstone → a 10% chance of glowstone dust.
+- **Transmute 1:** stone → cobblestone → mossy cobblestone → granite → andesite → diorite; blackstone → basalt → netherrack; dirt → grass block → podzol → rooted dirt → mycelium → moss block.
+- **Transmute 2:** four blaze powder → a blaze rod.
+- **Transmute 3:** four sandstone and an ender pearl → four end stone. Each pearl buys one batch of four.
+- **Furnace:** smooth stone → blackstone, which starts the Nether chain.
+
+## The Isekubed Sky Block datapack
+
+The ore and gem rolls live in a datapack built into the mod. A server turns it on for every world with `skyblock_recipes = true` in `config/isekubed-common.toml`. Otherwise it is listed in each world's **Data Packs** screen, ready to enable. Turning the setting off later does not remove the pack from a world that already has it; switch it off in that world's Data Packs screen. A copy ships as `isekubed-skyblock-<version>.zip` for packs that want to edit it.
+
+| Crush | Gives |
+|---|---|
+| 4 gravel | 4 sand, and a chance of flint, raw iron, raw copper and raw gold |
+| 4 sand | a chance of redstone, lapis, diamond and emerald |
+| 4 stone | 1000 mB of lava |
+| 4 leaves | 1000 mB of water |
+| 1 dirt | 2 saplings, sometimes sugar cane or cactus |
+| 1 grass block | 1 seed |
+
+**Higher Crush levels find more.** Every ore and gem is more likely on a higher circle, and ores and gems from other mods (tin, lead, silver, ruby, sapphire and the like) start turning up from the middle levels when those mods are installed. Saplings and seeds from other mods join the draw too, though vanilla ones come up four times as often.
+
+Lava and water go into the tank under the circle, or into your storage network.
+
+## Mobs
+
+Bind a drop to a [Spawn]($circles/spawn) circle: a blaze rod for blazes, an ender pearl (from slime balls on Transmute 2) for endermen.

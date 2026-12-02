@@ -1,0 +1,147 @@
+# Pack Makers
+
+Isekubed lets a modpack tell its own story with Seraphelle's dialogue system, put its own characters in the world, add circles that run datapack functions, keep places loaded, and steer the endgame. Everything here is datapack JSON, a function or a server config key; nothing needs Java. With KubeJS installed, scripts can do more: see [KubeJS]($mechanics/kubejs).
+
+The example pack in the Isekubed repository (`docs/pack-kit/example`) has one of everything below. Copy from it. It is made for Minecraft 26.1.2. On 1.21.1, replace `min_format`/`max_format` in each `pack.mcmeta` with `"pack_format": 48` for the datapack and `34` for the resource pack.
+
+## Dialogue triggers
+
+A trigger plays a line to a player when something happens to them. Put one JSON file per trigger in `data/<namespace>/isekubed_triggers/`.
+
+```json
+{
+  "dialogue": "mypack:dialogue/welcome",
+  "on": { "type": "login" }
+}
+```
+
+| Key | Meaning |
+|---|---|
+| `on` | What fires it. See the table below |
+| `dialogue` | The line to play: a dialogue document id |
+| `function` | A function to run as the player, with operator rights and no chat output, when the line starts. A trigger may have a line, a function, or both |
+| `action` | `play` (the default) or `stop`. A `stop` trigger ends the line playing and empties the queue |
+| `repeat` (false) | Whether it can fire again after it has played once |
+| `cooldown_seconds` (0) | With `repeat`, the least time between two plays |
+| `requires`, `forbids` | Advancement ids the player must hold, or must not hold |
+| `priority` (0) | When several are waiting, the highest plays first |
+
+Lines never talk over each other. A trigger that fires while another line plays waits its turn, up to eight waiting; Seraphelle's own scenes always go first. Players can bind a key to skip a trigger line in Controls.
+
+### What fires a trigger
+
+| `type` | Extra keys | Fires when the player |
+|---|---|---|
+| `login` | | joins the world |
+| `world_shown` | | sees the world for the first time this login, past the loading screen and any open screen |
+| `walked` | `blocks` | has walked that many blocks in total |
+| `use_item` | `item` | uses that item |
+| `advancement` | `id` | earns that advancement |
+| `dimension` | `id` | arrives in that dimension |
+| `structure` | `id` (an id or a `#tag`) | walks into that structure |
+| `kill` | `id` (an id or a `#tag`), `persona` (a name); one or both. `credit` (`killer`) | kills that kind of mob, or that persona. With `"credit": "fighters"`, every player who hurt it hears the line, not only the one who landed the last hit |
+| `seen` | `id` (an id or a `#tag`), `persona` (a name); one or both. `range` (24) | first sees one within `range` blocks, in plain sight. Each mob counts once until it despawns, its area unloads or the player leaves; the trigger's own `repeat` decides whether a second mob plays it again |
+| `tribute` | `teacher` (an id or a `#tag`; any teacher if left out) | is taught a spell by a teacher without fighting them: by paying the tribute, or by a kill the teacher witnessed |
+| `guild` | `event`, `nth` | `quest_taken`, `quest_turned_in`, `rank_up`, or `new_hall` (their `nth` guild hall) |
+| `interact` | `persona` | right-clicks the persona with that name |
+| `dialogue_finished` | `dialogue` | hears that line to its end. A skipped line counts; a line a `stop` trigger cut off does not |
+| `command` | | is sent it by `/ik dialogue trigger` |
+| `signal` | `id` | runs `/iksignal <id>`, a client command any player may use with no chat line (a screen button can run it). Any player can fire any signal, so make a signal trigger harmless if it fires early |
+| `weather` | `state` | can see the sky as the weather turns: `rain` or `thunder` starts, or the sky goes `clear`. A storm out of a clear sky starts `rain`, then `thunder` a few seconds later. Dry biomes count too. Indoors or underground nothing fires, and walking outside into weather already falling does not either |
+| `woke` | | wakes from a night slept through. Getting out of bed early does not count |
+
+A trigger naming a line, function, advancement or dimension that no datapack defines is reported in the server log at start and after `/reload`.
+
+With KubeJS installed, scripts can listen for these moments, hold a trigger back, and play lines themselves: see [KubeJS]($mechanics/kubejs).
+
+### Lines
+
+A line is two files with the same id: the timing in the datapack (`data/<namespace>/vfx/dialogue/<name>.json`) and the captions in a resource pack (`assets/<namespace>/dialogue/en_us/<name>.json`). Voice audio is an ordinary `sounds.json` entry; a line with no audio still shows its captions for their length.
+
+## Personas
+
+A persona is a character wearing a real player's skin. Define one in `data/<namespace>/isekubed_personas/<name>.json`:
+
+```json
+{ "persona": "Riley", "skin": "RileyBeanAZ" }
+```
+
+| Key | Meaning |
+|---|---|
+| `persona` | The name, one word. Triggers, commands and the name tag use it |
+| `skin` | The player whose skin it wears. An unknown name wears the default skin |
+| `boss` (false) | A boss has a boss bar and casts the circles in `spells` |
+| `spells` | Circle ids a boss casts, such as `mypack:storm_1`. A spell no mob can cast is reported in the log |
+| `health`, `attack_damage` | Override the defaults (20 health; 2 damage, 6 for a boss) |
+
+Each persona name has one home and one body. `/ik persona spawn <preset> <pos>` puts the persona there and makes that its home; spawning the same name again replaces it.
+
+To have a persona come and talk, `/ik persona spawn <preset> behind <player>` brings it two blocks behind the player, facing them. Run it from a trigger's function. When the player walks more than 16 blocks away it goes home. `/ik persona home <persona> <pos>` moves its home whenever your story needs it to, even somewhere not loaded yet.
+
+A persona can also be told to follow a player (`/ik persona mode <persona> follow <player>`); it does not follow them into another dimension.
+
+A trigger's function runs where the player is, in the player's dimension. To put a persona's home in another dimension from a function, wrap the command: `execute in minecraft:overworld run ik persona home Riley 100 64 100`.
+
+A persona attacks no one unless you put them on its aggro list: `/ik persona aggro <persona> add <players>`. Combine it with `dialogue_finished` and the player can talk to a character until something they hear turns it against them. A boss also strikes back at anyone who hits it. `/ik persona aggro <persona> clear` calms it again.
+
+A persona the player kills stays dead until the pack spawns it again. A `kill` trigger with `"persona": "Prince"` lets the story react to that one character's death.
+
+## A circle that runs a function
+
+Any circle a datapack adds can do its work in a function. Give its leaf the effect `isekubed:function`:
+
+```json
+{ "id": "mypack:tower_1", "parent": "mypack:tower", "word": "1", "name": "Tower I",
+  "effect": { "type": "technique", "id": "isekubed:function", "function": "mypack:tower/tick",
+              "mana_cast": 200, "mana_upkeep": 1, "mana_working": 5 } }
+```
+
+Each batch the owner can pay for, the function runs at the circle with these macro arguments: `x`, `y`, `z` (the block in front of the circle), `face`, `level`, `radius`, `owner` and `batch`. The circle bills `mana_working` times what the function returns, so return how much work it did. An owner who cannot pay for even one unit gets no run, and a function that is missing or fails turns the circle off and is reported in the log.
+
+## Armour trims
+
+Every trim pattern's bonus is data, one file per pattern in `data/<namespace>/trims/<pattern>.json`, and every number in it can be changed. Every file applies; to change what a shipped pattern does, override its file at the same path (`data/isekubed/trims/raiser.json`, for example). Each file lists the pattern's effects, and each effect counts once per worn piece carrying the pattern, from `min_pieces` pieces on (default 1):
+
+```json
+{ "pattern": "minecraft:spire",
+  "effects": [
+    { "type": "attribute", "attribute": "minecraft:armor", "operation": "add_value", "per_piece": 2 },
+    { "type": "attribute", "attribute": "minecraft:armor_toughness", "operation": "add_value", "per_piece": 1 } ] }
+```
+
+| `type` | Fields | Does |
+|---|---|---|
+| `enchantment` | `enchantment`, `per_piece` | Strengthens one of Isekubed's enchantments; what `per_piece` adds is listed with each enchantment on the Enchantments page |
+| `circle` | `circle`, `scales`, `per_piece` | Scales a number of a circle and every level below it: one of its script variables (Decoy's `health`, Arise's `health_scale`, Explosion's `caster_damage`) or `mana_cast`, `mana_upkeep`, `mana_working`. The number becomes `value × (1 + per_piece × pieces)`, never below zero |
+| `attribute` | `attribute`, `operation`, `per_piece` | An attribute modifier on the wearer (`add_value`, `add_multiplied_base` or `add_multiplied_total`). On Minecraft 1.21.1, vanilla attribute ids carry `generic.` (`minecraft:generic.armor`); an id that names no attribute is logged and does nothing |
+| `mana_discount` | `per_piece` | Takes that share off every mana bill the Philosopher's Stone discounts, added to the Stone's own |
+| `study_anywhere` | (`min_pieces`) | Studies at a discovery pedestal with no workshop |
+
+A spell reads its caster's armour when it is cast. A standing circle reads its owner's, and remembers it while they are offline. A cost trim applies to every bill for that circle: a hand cast, a CAD firing it, upkeep, and its working costs.
+
+## Enchantment numbers
+
+Every number an Isekubed enchantment's code uses is data, one file per enchantment in `data/<namespace>/enchantment_tuning/<enchantment>.json`. Each value is a number or one of vanilla's level-based forms (`minecraft:linear`, `minecraft:lookup`, and the rest), the same format enchantment files use:
+
+```json
+{ "enchantment": "isekubed:mana_burst",
+  "values": {
+    "damage": { "type": "minecraft:lookup", "values": [3, 6, 9, 12, 15, 18, 21, 24, 27, 50], "fallback": 50 },
+    "mana_cost": { "type": "minecraft:linear", "base": 50, "per_level_above_first": 50 },
+    "full_swing": 0.9 } }
+```
+
+Override a file at the same path to change it. Enchantments built from vanilla effects (Steadfast, Wither, Flash Step, Gate of Babylon) keep their numbers in their own enchantment file. Leaf decay's radius and timing are server config (`leaf_decay_radius`, `leaf_decay_sweeps`, `leaf_decay_sweep_ticks`).
+
+## Keeping places loaded
+
+The [Anchor]($circles/anchor) circle keeps the land around it loaded while its owner pays upkeep, so packs without a claims mod still have a chunk loader. See its circle page.
+
+## Steering the endgame
+
+These server config keys (in `isekubed-server.toml`) let a pack close off parts of Seraphelle's Election:
+
+| Key | Meaning |
+|---|---|
+| `election_a_locked_by`, `election_b_locked_by`, `election_c_locked_by` | Advancement ids. A player holding any of them cannot take that Election, and Seraphelle says it was withdrawn. Locking all three is ignored |
+| `letter_delivery` | `SERAPHELLE` (default) or `COMMAND`. With `COMMAND` she never hands over her letter; `/ik letter give <player>` is the only source |

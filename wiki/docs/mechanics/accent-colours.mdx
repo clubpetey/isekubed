@@ -1,0 +1,23 @@
+# Accent Colours
+
+Recipe files go in `data/<namespace>/recipe/`, with `"type": "isekubed:accent"`.
+
+## Fields
+
+| Field | Always present | Description |
+|---|---|---|
+| `type` | yes | Always `isekubed:accent`. |
+| `target` | yes | Ingredient: the item that takes the accent. A crafting-grid recipe: one target, one dye and one `material` set the target's accent colour to the dye's, leaving its main dye alone. |
+| `material` | yes | Ingredient: the extra item the grid needs, so the recipe does not take every dyeing. |
+
+## Example
+
+From the mod: `data/isekubed/recipe/mage_accent.json`.
+
+```json
+{
+  "type": "isekubed:accent",
+  "target": "#isekubed:mage_armor",
+  "material": "minecraft:gold_nugget"
+}
+```

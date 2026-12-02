@@ -1,51 +1,57 @@
 {
   "id": "isekubed:dialogue/election_b",
-  "duration": 504,
+  "duration": 576,
   "markers": {
-    "clip_1": 0
+    "clip_1": 0,
+    "clip_2": 46,
+    "clip_3": 124,
+    "clip_4": 250,
+    "clip_5": 370,
+    "clip_6": 446,
+    "clip_7": 524
   },
   "cues": [
     {
       "at": "clip_1",
       "type": "say",
       "text": "B. Right. Of course.",
-      "for": 24
+      "for": 46
     },
     {
-      "at": "clip_1+24",
+      "at": "clip_2",
       "type": "say",
       "text": "Listen to me quickly, while you can still tell which one I am.",
       "for": 78
     },
     {
-      "at": "clip_1+102",
+      "at": "clip_3",
       "type": "say",
       "text": "The voices aren't yours and they aren't lying to you. Those are different problems and you'll want to keep them separate.",
       "for": 126
     },
     {
-      "at": "clip_1+228",
+      "at": "clip_4",
       "type": "say",
       "text": "And don't sleep. I'm serious. Whatever you think a bed is for, it isn't for you anymore.",
-      "for": 102
+      "for": 120
     },
     {
-      "at": "clip_1+330",
+      "at": "clip_5",
       "type": "say",
       "text": "That's all I have. That's honestly all anyone gave me.",
-      "for": 60
+      "for": 76
     },
     {
-      "at": "clip_1+390",
+      "at": "clip_6",
       "type": "say",
       "text": "Off you go. You've got everything. Try not to end anything.",
-      "for": 66
+      "for": 78
     },
     {
-      "at": "clip_1+456",
+      "at": "clip_7",
       "type": "say",
       "text": "...but that won't be a concern much longer.",
-      "for": 48
+      "for": 52
     }
   ]
 }

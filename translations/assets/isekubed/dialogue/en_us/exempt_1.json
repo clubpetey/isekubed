@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/exempt_1",
-  "duration": 54,
+  "duration": 100,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "—ngh. What. What is that. Is that a hoe?",
-      "for": 54
+      "for": 100
     }
   ]
 }

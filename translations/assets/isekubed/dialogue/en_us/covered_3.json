@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/covered_3",
-  "duration": 60,
+  "duration": 124,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "That sword is beautifully documented. Truly. Someone took real care.",
-      "for": 60
+      "for": 124
     }
   ]
 }

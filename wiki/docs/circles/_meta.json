@@ -1,5 +1,6 @@
 {
   "index.mdx": "All circles",
+  "anchor.mdx": "Anchor",
   "arise.mdx": "Arise",
   "blade-works.mdx": "Blade Works",
   "blind.mdx": "Blind",
@@ -44,6 +45,7 @@
   "split.mdx": "Split",
   "store.mdx": "Store",
   "teleport.mdx": "Teleport",
+  "training-dummy.mdx": "Training Dummy",
   "transmute.mdx": "Transmute",
   "trap.mdx": "Trap",
   "turret.mdx": "Turret"

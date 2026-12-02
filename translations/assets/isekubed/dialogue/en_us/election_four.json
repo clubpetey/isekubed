@@ -1,45 +1,50 @@
 {
   "id": "isekubed:dialogue/election_four",
-  "duration": 590,
+  "duration": 932,
   "markers": {
-    "clip_1": 0
+    "clip_1": 0,
+    "clip_2": 58,
+    "clip_3": 308,
+    "clip_4": 456,
+    "clip_5": 596,
+    "clip_6": 806
   },
   "cues": [
     {
       "at": "clip_1",
       "type": "say",
       "text": "Election B. Completion.",
-      "for": 20
+      "for": 58
     },
     {
-      "at": "clip_1+20",
+      "at": "clip_2",
       "type": "say",
       "text": "Every spell. Every tier. Every word of every schedule, including the ones I haven't read. The tenth tier and all beneath it, everything, at once.",
-      "for": 150
+      "for": 250
     },
     {
-      "at": "clip_1+170",
+      "at": "clip_3",
       "type": "say",
       "text": "The cost is assessed immediately. Your soul is reduced to... nine percent.",
-      "for": 72
+      "for": 128
     },
     {
-      "at": "clip_1+242",
+      "at": "clip_4",
       "type": "say",
       "text": "I'm required to characterize that figure. At nine percent the world stops agreeing with you.",
-      "for": 90
+      "for": 140
     },
     {
-      "at": "clip_1+332",
+      "at": "clip_5",
       "type": "say",
       "text": "You'll hear things that are speaking and things that aren't. Stones won't stay where it's put. Curses attach without cause and leave just the same.",
-      "for": 150
+      "for": 210
     },
     {
-      "at": "clip_1+482",
+      "at": "clip_6",
       "type": "say",
       "text": "It isn't survivable in the sense you mean and it isn't fatal in the sense you mean either.",
-      "for": 108
+      "for": 126
     }
   ]
 }

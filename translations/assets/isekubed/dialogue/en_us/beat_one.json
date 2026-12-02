@@ -1,39 +1,43 @@
 {
   "id": "isekubed:dialogue/beat_one",
-  "duration": 350,
+  "duration": 505,
   "markers": {
-    "clip_1": 0
+    "clip_1": 0,
+    "clip_2": 41,
+    "clip_3": 175,
+    "clip_4": 283,
+    "clip_5": 403
   },
   "cues": [
     {
       "at": "clip_1",
       "type": "say",
-      "text": "Ah! An applicant.",
-      "for": 20
+      "text": "Ah! Applicant!",
+      "for": 41
     },
     {
-      "at": "clip_1+20",
+      "at": "clip_2",
       "type": "say",
-      "text": "Come in, come in...  the torches stay lit, you know. They always have. Nobody ever mentions it.",
-      "for": 102
+      "text": "Come in, come in! The torches stay lit, you know. They always have. Nobody ever mentions it.",
+      "for": 134
     },
     {
-      "at": "clip_1+122",
+      "at": "clip_3",
       "type": "say",
       "text": "You've come for the Tenth Tier. Of course you have. Everyone does, eventually.",
-      "for": 78
+      "for": 108
     },
     {
-      "at": "clip_1+200",
+      "at": "clip_4",
       "type": "say",
       "text": "Have you a receipt? No? Ah, well, they never issue one anyway.",
-      "for": 72
+      "for": 120
     },
     {
-      "at": "clip_1+272",
+      "at": "clip_5",
       "type": "say",
       "text": "I'll note it as irregular and we'll proceed anyway; I'm not a monster.",
-      "for": 78
+      "for": 102
     }
   ]
 }

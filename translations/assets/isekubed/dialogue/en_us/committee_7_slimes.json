@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/committee_7_slimes",
-  "duration": 84,
+  "duration": 106,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "07 — She once granted a man a cheat skill that let him speak to slimes.",
-      "for": 84
+      "for": 106
     }
   ]
 }

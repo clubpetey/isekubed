@@ -1,27 +1,29 @@
 {
   "id": "isekubed:dialogue/beat_entry",
-  "duration": 180,
+  "duration": 278,
   "markers": {
-    "clip_1": 0
+    "clip_1": 0,
+    "clip_2": 80,
+    "clip_3": 182
   },
   "cues": [
     {
       "at": "clip_1",
       "type": "say",
-      "text": "Threshold alert. Pattern blue — that's you, I'm afraid.",
-      "for": 54
+      "text": "Threshold alert. Class Blue — that's you.",
+      "for": 80
     },
     {
-      "at": "clip_1+54",
+      "at": "clip_2",
       "type": "say",
       "text": "Blue is applicants. Nothing personal, it's the band you fall in.",
-      "for": 66
+      "for": 102
     },
     {
-      "at": "clip_1+120",
+      "at": "clip_3",
       "type": "say",
       "text": "Applicant ten thousand two hundred and forty-one. Do come in.",
-      "for": 60
+      "for": 96
     }
   ]
 }

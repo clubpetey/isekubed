@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/repeat_count_5",
-  "duration": 96,
+  "duration": 144,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "You know, most applicants take a break. Visit a village. Fall in love. Develop a personality.",
-      "for": 96
+      "for": 144
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/clerk_struck_1",
-  "duration": 84,
+  "duration": 106,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "That's the ward. Yes. It does that all the time, not just for you.",
-      "for": 84
+      "for": 106
     }
   ]
 }

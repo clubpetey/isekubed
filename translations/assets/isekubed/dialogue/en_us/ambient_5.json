@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/ambient_5",
-  "duration": 72,
+  "duration": 118,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "Next. ...Next. There's never a next. It's just a thing you say.",
-      "for": 72
+      "for": 118
     }
   ]
 }

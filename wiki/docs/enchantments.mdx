@@ -1,18 +1,51 @@
 # Enchantments
 
-Isekubed adds five enchantments. Like every enchantment in the mod, you choose them instead of rolling for them.
+Isekubed adds sixteen enchantments. Like every enchantment in the mod, you choose them instead of rolling for them: pin
+the item that stands for one to an imbuement circle. Prima Materia belongs to the Great Work; what it is for is yours to
+discover.
 
-- **Life Steal** (weapons, I–X): heals you for 20% of the damage the victim actually takes, per level, after armour and
-  other reductions. Works with bows too.
-- **Wither** (weapons, I): a direct hit applies Wither II for 10 seconds.
-- **Steadfast** (armour, I–X): +2.5% knockback resistance per level, per armour piece.
-- **Invisible** (armour, I): the worn piece is not drawn at all, including its model, trim and glint.
-- **Prima Materia** (I): an alchemical enchantment that belongs to the Great Work. What it is for is yours to discover.
+| Enchantment | Max level | Applies to | Slots | Does |
+|---|---|---|---|---|
+| All-might-y Push | IV | `#isekubed:enchantable/chest_and_legs` | chest, legs | A 25% chance per level to throw a melee attacker back; always at level IV. |
+| Berserk | III | `#minecraft:enchantable/chest_armor` | chest | Below half health: Strength II, Speed and Resistance for 8 seconds. Recovers in 45, 35 or 25 seconds. |
+| Flash Step | I | `#minecraft:enchantable/foot_armor` | feet | Step up full blocks without jumping. |
+| Full Counter | V | `#isekubed:enchantable/shield` | mainhand, offhand | A blocked melee hit returns 20% of its damage per level to the attacker. |
+| Gate of Babylon | I | `#isekubed:enchantable/ranged` | mainhand | No arrow is taken from your quiver, tipped and spectral included. |
+| Hyorinmaru | III | `#minecraft:enchantable/chest_armor` | chest | Whatever hits you is slowed, at your level, for 3 seconds. |
+| Invisible | I | `#minecraft:enchantable/armor` | armor | The worn piece is not drawn: no model, trim or glint. It still protects. |
+| Killing Intent | X | `#minecraft:enchantable/weapon` | mainhand | A 10% chance per level that a hit ignores armour; always at level X. |
+| Life Steal | X | `#isekubed:enchantable/all_weapons` | mainhand | Heals you for 20% of the damage dealt per level, after armour. |
+| Mana Burst | X | `#minecraft:enchantable/weapon` | mainhand | A full swing spends 50 mana per level for 3 extra damage per level; 50 at level X. |
+| Prima Materia | I | `minecraft:raw_copper` | mainhand | An alchemical enchantment that belongs to the Great Work. |
+| Senbonzakura | VII | `#isekubed:enchantable/ranged` | mainhand | Fires one extra arrow per level in a fan. Each uses its own ammunition. Not with Multishot. |
+| Shield Hero | X | `#isekubed:enchantable/shield` | mainhand, offhand | The shield hits for 2 x (level + 1) damage, 30 at level X, through armour. |
+| Steadfast | X | `#minecraft:enchantable/armor` | armor | Each level adds 2.5% knockback resistance to this piece. |
+| Wither | I | `#isekubed:enchantable/all_weapons` | mainhand | A direct hit applies Wither II for 10 seconds. |
+| Worker Exploitation | III | `#minecraft:enchantable/armor` | armor | +10% mining and attack speed per level, and hunger 2 x level as fast. Only the highest level worn counts. |
 
-| Enchantment | Max level | Applies to | Slots |
-|---|---|---|---|
-| Invisible | I | `#minecraft:enchantable/armor` | armor |
-| Life Steal | X | `#isekubed:enchantable/all_weapons` | mainhand |
-| Prima Materia | I | `minecraft:raw_copper` | mainhand |
-| Steadfast | X | `#minecraft:enchantable/armor` | armor |
-| Wither | I | `#isekubed:enchantable/all_weapons` | mainhand |
+## Armour trims
+
+A trim does more than decorate. Each pattern strengthens something for every armour piece that carries it, so a full
+set of four gives four times the bonus. Modpacks can change every number here, or what each pattern does, with one
+datapack file per pattern in `trims` (see Pack Makers).
+
+| Pattern | Each piece |
+|---|---|
+| Bolt | Worker Exploitation: +5% speed |
+| Coast | +1 Luck |
+| Dune | Flash Step: +0.5 step height |
+| Eye | with 4 pieces: study at a discovery pedestal with no workshop |
+| Flow | All-might-y Push: throws 25% harder |
+| Host | Decoy: +25% health |
+| Raiser | Mana Burst: +0.5 damage per level |
+| Rib | Wither: lasts 25% longer |
+| Sentry | Senbonzakura: every arrow in the volley +10% damage |
+| Shaper | Explosion: you take 25% less from your own blast |
+| Silence | Invisible: mobs notice you from 10% less far |
+| Snout | 5% off every mana cost, circles included |
+| Spire | +2 armour; +1 armour toughness |
+| Tide | Hyorinmaru: the Slowness lasts 1 s longer |
+| Vex | Killing Intent: +2.5% chance |
+| Ward | Full Counter: returns 10% more |
+| Wayfinder | +5% movement speed |
+| Wild | Arise: each shadow soldier +10% health |

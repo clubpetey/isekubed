@@ -1,0 +1,15 @@
+{
+  "id": "isekubed:dialogue/election_ab_withdrawn",
+  "duration": 130,
+  "markers": {
+    "clip_1": 0
+  },
+  "cues": [
+    {
+      "at": "clip_1",
+      "type": "say",
+      "text": "Elections A and B have both been withdrawn. Not by me. I'm only required to tell you.",
+      "for": 130
+    }
+  ]
+}

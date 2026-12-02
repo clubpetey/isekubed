@@ -1,33 +1,36 @@
 {
   "id": "isekubed:dialogue/beat_six",
-  "duration": 188,
+  "duration": 271,
   "markers": {
-    "clip_1": 0
+    "clip_1": 0,
+    "clip_2": 51,
+    "clip_3": 171,
+    "clip_4": 222
   },
   "cues": [
     {
       "at": "clip_1",
       "type": "say",
       "text": "...There. Wonderful.",
-      "for": 20
+      "for": 51
     },
     {
-      "at": "clip_1+20",
+      "at": "clip_2",
       "type": "say",
       "text": "Your file is open — and I'll note, for the record, that coverage now attaches in full.",
-      "for": 102
+      "for": 120
     },
     {
-      "at": "clip_1+122",
+      "at": "clip_3",
       "type": "say",
       "text": "You may put your gardening tools away.",
-      "for": 42
+      "for": 51
     },
     {
-      "at": "clip_1+164",
+      "at": "clip_4",
       "type": "say",
       "text": "Let's begin your review.",
-      "for": 24
+      "for": 49
     }
   ]
 }

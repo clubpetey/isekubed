@@ -12,7 +12,7 @@ Recipe files go in `data/<namespace>/recipe/`, with `"type": "isekubed:ritual_th
 | `input_count` | no | Integer, default `1`. How many of the thrown item one output costs. |
 | `output` | no | Item stack object (`id`, optional `count`, optional `components`). Optional, default empty; a recipe that uses `carry` may omit it. |
 | `duration` | yes | Integer, in ticks. How long the item must lie on the circle before the ritual completes. |
-| `carry` | no | Optional object that copies data from an input onto the output: `input` (integer index into `inputs`), optional `merge` (a data-component patch applied to the output) and optional `copy_from` (object with `input`, an index, and `components`, a list of component type ids to copy across). |
+| `carry` | no | Optional object that copies data from an input onto the output: `input` (integer index into `inputs`), optional `merge` (a data-component patch applied to the output), optional `item` (an item id: the output becomes that item, keeping the input's data) and optional `copy_from` (object with `input`, an index, and `components`, a list of component type ids to copy across). |
 | `stamp_level` | no | Boolean, default `false`. When `true` the output records the level of the circle the ritual ran on in its item-level component. |
 | `bind_output_to_payer` | no | Boolean, default `false`. When `true` the output is bound to whoever paid the ritual, so the soul pickup rule applies to it. |
 | `soul_toll` | no | Optional object `{ "to_tier": <tier name>, "into_tier_bp": <integer, at least 1> }`. Charges the payer by bringing their soul down to a position inside the named tier, given in basis points (hundredths of a percent) of that tier. Omit to charge no soul. |
@@ -23,21 +23,20 @@ Recipe files go in `data/<namespace>/recipe/`, with `"type": "isekubed:ritual_th
 
 ## Example
 
-From the mod: `data/isekubed/recipe/ritual/bone_block_to_ancient_debris.json`. Circle ids are shown as `isekubed:example_circle`.
+From the mod: `data/isekubed/recipe/ritual/andesite_to_diorite.json`. Circle ids are shown as `isekubed:example_circle`.
 
 ```json
 {
   "type": "isekubed:ritual_throw",
   "inputs": [
     {
-      "item": "minecraft:bone_block"
+      "item": "minecraft:andesite"
     }
   ],
   "circle": "isekubed:example_circle",
-  "input_count": 64,
   "output": {
-    "id": "minecraft:ancient_debris"
+    "id": "minecraft:diorite"
   },
-  "duration": 600
+  "duration": 20
 }
 ```

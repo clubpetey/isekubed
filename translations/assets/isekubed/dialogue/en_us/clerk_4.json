@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/clerk_4",
-  "duration": 84,
+  "duration": 120,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "You may wait. People do. There's no seating and I won't be making conversation.",
-      "for": 84
+      "for": 120
     }
   ]
 }

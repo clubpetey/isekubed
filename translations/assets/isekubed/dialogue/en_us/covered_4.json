@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/covered_4",
-  "duration": 42,
+  "duration": 64,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "Noted and filed. You'll receive a copy.",
-      "for": 42
+      "for": 64
     }
   ]
 }

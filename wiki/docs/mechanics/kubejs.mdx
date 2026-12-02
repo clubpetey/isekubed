@@ -1,0 +1,84 @@
+# KubeJS
+
+With [KubeJS](https://kubejs.com) installed, Isekubed's dialogue moments become KubeJS events, and server scripts get an `Isekubed` object to play, stop and fire lines. Without KubeJS nothing changes; the hookup is optional and Isekubed never needs it.
+
+Everything on [Pack Makers]($mechanics/pack_makers) still works the same way. A JSON trigger is still the simplest way to play a line when something happens. Scripts are for what JSON can't express: counting, choosing, combining, or reacting to a line once it has played.
+
+All of this is for **server scripts** (`kubejs/server_scripts/`).
+
+## Events
+
+Every event has `e.player`. Events with a target take it as an optional first argument and only run for that target. Leave it out to hear every one.
+
+| Event | Target | Fields | Runs when |
+|---|---|---|---|
+| `IsekubedEvents.triggered` | trigger id | `trigger`, `type`, `dialogue` | any trigger, from any pack, passes its history, cooldown and `requires` and is about to be queued (stop and function-only triggers too). It runs once per queued line: a trigger already waiting or playing is not offered again. `e.cancel()` holds it back: it does not play, does not run its function, and is not remembered as played |
+| `IsekubedEvents.tribute` | teacher's entity id | `teacher`, `teacherType` | a teacher teaches the player without a fight: a paid tribute, or a kill the teacher witnessed |
+| `IsekubedEvents.weather` | `rain`, `thunder` or `clear` | `state` | the weather turns over a player who can see the sky |
+| `IsekubedEvents.woke` | | | the player wakes from a night slept through |
+| `IsekubedEvents.worldShown` | | | the player's world is on screen, once per login, past the loading screen |
+| `IsekubedEvents.signal` | signal id | `id` | the player runs `/iksignal <id>` (a screen button can run it), at most twice a second |
+| `IsekubedEvents.dialogueFinished` | dialogue id | `dialogue` | a line played to its end. A skipped line counts; a stopped one does not |
+| `IsekubedEvents.guild` | `new_hall`, `quest_taken`, `quest_turned_in`, `rank_up` | `event`, `nth` | a guild moment. `nth` is the guild hall count for `new_hall` |
+
+`seen` is the one trigger type with no event of its own: the sight check only looks for what a trigger names. Write a `seen` trigger and listen for it with `IsekubedEvents.triggered`.
+
+**Ids are not strings.** `e.trigger`, `e.dialogue`, `e.id` and `e.teacherType` are ids, so `e.trigger === 'mypack:storm'` is false. Compare `` `${e.trigger}` `` or `String(e.trigger)` instead, or use the target argument.
+
+**Only `e.cancel()` vetoes.** `e.success()` and `e.exit()` end the event early and let the line through, and the listeners after them do not run.
+
+**A signal is the player's word.** Any player can fire any signal id from a modified client. A signal handler must not hand out anything the server has not checked.
+
+## The Isekubed object
+
+| Call | Does |
+|---|---|
+| `Isekubed.play(player, 'ns:dialogue/name')` | plays a line now through the player's queue. It skips triggers, history and `triggered`. It still fires `dialogueFinished`, so a handler that replays the line it heard finish loops |
+| `Isekubed.stop(player)` | stops the line playing and empties the queue |
+| `Isekubed.fire(player, 'ns:trigger')` | offers one trigger by id, whatever its `on` condition says. Its history, cooldown, `requires` and `triggered` still apply. Returns false only when no trigger has that id; true does not mean it played |
+| `Isekubed.forget(player, 'ns:trigger')` | forgets the player heard that trigger, so a once-only line can play again |
+| `Isekubed.forget(player)` | forgets every trigger the player has heard, and their guild hall count |
+| `Isekubed.hasPlayed(player, 'ns:trigger')` | whether that trigger's line has started for the player. A line that was stopped part way still counts |
+
+## Examples
+
+A line that plays after the third teacher teaches the player peacefully:
+
+```js
+IsekubedEvents.tribute(e => {
+  const data = e.player.persistentData
+  const taught = data.getIntOr('mypack_peaceful_teachers', 0) + 1
+  data.putInt('mypack_peaceful_teachers', taught)
+  if (taught === 3) {
+    Isekubed.play(e.player, 'mypack:dialogue/three_teachers')
+  }
+})
+```
+
+Hold a storm line back until the player has met the narrator:
+
+```js
+IsekubedEvents.triggered('mypack:storm', e => {
+  if (!Isekubed.hasPlayed(e.player, 'mypack:narrator_hello')) {
+    e.cancel()
+  }
+})
+```
+
+Run something when one line finishes:
+
+```js
+IsekubedEvents.dialogueFinished('mypack:dialogue/the_offer', e => {
+  e.player.give('minecraft:written_book')
+})
+```
+
+Give a line a second chance: if the player left before a follow-up line played, offer it at their next login.
+
+```js
+IsekubedEvents.worldShown(e => {
+  if (Isekubed.hasPlayed(e.player, 'mypack:intro') && !Isekubed.hasPlayed(e.player, 'mypack:intro_followup')) {
+    Isekubed.fire(e.player, 'mypack:intro_followup')
+  }
+})
+```

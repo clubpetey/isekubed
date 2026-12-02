@@ -1,0 +1,23 @@
+# Swaps
+
+Recipe files go in `data/<namespace>/recipe/`, with `"type": "isekubed:swap"`.
+
+## Fields
+
+| Field | Always present | Description |
+|---|---|---|
+| `type` | yes | Always `isekubed:swap`. |
+| `from` | yes | Item id. A crafting-grid recipe: this item alone in the grid becomes `to`, keeping all its data (dye, enchantments, trim, tier). |
+| `to` | yes | Item id the result becomes. A swap and its reverse make a toggle. |
+
+## Example
+
+From the mod: `data/isekubed/recipe/mage_robe_to_shirt.json`.
+
+```json
+{
+  "type": "isekubed:swap",
+  "from": "isekubed:mage_robe",
+  "to": "isekubed:mage_shirt"
+}
+```

@@ -25,6 +25,16 @@ All of them start with `/ik`.
 | `trial where [player]`, `trial reset <player>` | Op | Shows where a player's arena is, or clears their trial |
 | `temple enter [player]`, `temple reset [player]`, `temple where [player]` | Op | Moves players in and out of the temple and resets what it remembers |
 | `ritual why` | Op | Explains why a ritual did not fire for the items near you |
+| `dialogue play <players> <line>` | Op | Plays a dialogue line to players now, through their queue |
+| `dialogue trigger <players> <trigger>` | Op | Fires a pack's trigger for players, as if it had happened to them |
+| `dialogue reset <players> [trigger]` | Op | Forgets which triggers have played, so they can play again |
+| `dialogue stop <players>` | Op | Ends the trigger line playing and empties the queue |
+| `persona spawn <preset> [pos]`, `persona spawn <name> <skin> [pos]` | Op | Puts a persona at its home. Spawning a name again replaces it |
+| `persona spawn ... behind <player>` | Op | Brings a persona behind a player to talk. It goes home when they walk away |
+| `persona home <name> <pos>` | Op | Moves a persona's home |
+| `persona mode <persona> stand`, `home`, `follow <player>` | Op | Makes a persona, by name, stand, walk home, or follow a player. It must be loaded, and it does not follow across dimensions |
+| `persona aggro <name> add <players>`, `remove <players>`, `clear` | Op | The players a persona attacks on sight |
+| `letter give <players>` | Op | Gives Seraphelle's Letter to players who do not already carry one |
 | `vfx ...` | Op | Plays and lists visual effects |
 | `debug ...`, `dumpcircles`, `seraphelle ...`, `temple lay`, `temple deal`, `trial place`, `trial relay` | Op | Developer tools. Spoilers and not for live servers |
 | `cad render [x y z]`, `gui infobox [width height]` | Anyone | Client-side tuning: where a held CAD is drawn, and the size of the Eye's info box |
@@ -93,6 +103,15 @@ Defaults in brackets.
 |---|---|
 | `disable_cure_discount` (false) | When true, curing a zombie villager no longer lowers its prices. Trading still counts |
 | `guide_on_first_join` (true) | Whether a new player starts with Magic for Dummies |
+
+### Modpacks
+
+See [Pack Makers]($mechanics/pack_makers) for how to use them.
+
+| Key | Meaning |
+|---|---|
+| `election_a_locked_by`, `election_b_locked_by`, `election_c_locked_by` ([]) | Advancement ids that close that Election to a player holding any of them |
+| `letter_delivery` (SERAPHELLE) | `COMMAND`: Seraphelle never hands over her letter; `/ik letter give` is the only source |
 
 ### Quests
 

@@ -1,6 +1,6 @@
 {
   "id": "isekubed:dialogue/lie_heal_2",
-  "duration": 36,
+  "duration": 52,
   "markers": {
     "clip_1": 0
   },
@@ -9,7 +9,7 @@
       "at": "clip_1",
       "type": "say",
       "text": "That was a lie. I apologize.",
-      "for": 36
+      "for": 52
     }
   ]
 }
