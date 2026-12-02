@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "isekubed:item/mage_leggings",
+    "layer1": "isekubed:item/mage_leggings_overlay",
+    "layer2": "isekubed:item/mage_leggings_accent"
+  }
+}
